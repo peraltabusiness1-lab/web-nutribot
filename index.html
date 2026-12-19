@@ -60,6 +60,22 @@ h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:18px;letter-spacing:-.02em
 #log p{white-space:pre-wrap}.espera{color:var(--mut);font-style:italic}.err{border-color:var(--p)!important}
 #cform{display:flex;gap:8px;padding:0;border:0;background:none;border-radius:0}
 #cform button{grid-column:auto;padding:10px 20px}
+html{scroll-padding-top:12px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+nav span{display:flex;gap:20px;flex-wrap:wrap}
+.datos{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 24px}
+.datos span{font-size:.85rem;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--mut)}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;list-style:none;padding:0;margin:0;counter-reset:p;position:relative}
+.pasos::before{content:"";position:absolute;top:19px;left:4%;right:4%;border-top:2px dashed var(--c)}
+.pasos li{position:relative;counter-increment:p}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--leaf);color:var(--btn);font:800 1.1rem "Bricolage Grotesque",sans-serif;margin-bottom:12px;position:relative;z-index:1}
+.pasos h3{font-size:1.1rem;margin-bottom:6px}.pasos p{margin:0;color:var(--mut);font-size:.95rem}
+.banda{background:var(--leaf);color:var(--btn);border-radius:22px;padding:32px;margin:6px 0 34px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.banda h2{margin:0;color:inherit;font-size:clamp(1.4rem,3vw,2rem)}.banda p{margin:8px 0 0;max-width:48ch}
+.banda a{background:var(--c);color:#17261D;font:800 1rem "Bricolage Grotesque",sans-serif;padding:14px 24px;border-radius:14px;text-decoration:none}
+.banda a:focus-visible{outline:3px solid var(--btn);outline-offset:3px}
+@media (max-width:820px){.pasos{grid-template-columns:1fr 1fr}.pasos::before{display:none}}
+@media (max-width:520px){.pasos{grid-template-columns:1fr}}
 footer{padding:26px 0 40px;color:var(--mut);font-size:.88rem;border-top:1px solid var(--line)}
 @media (max-width:820px){.hero{grid-template-columns:1fr}.plate{position:static}form{grid-template-columns:1fr 1fr}.w2{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.plato.ok{animation:none}}
@@ -67,12 +83,13 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:.88rem;border-top:1px soli
 </head>
 <body>
 <div class="wrap">
-<nav><b>NutriBot</b><a href="#agente">Agente</a></nav>
+<nav><b>NutriBot</b><span><a href="#calcular">Calcular</a><a href="#como">Cómo funciona</a><a href="#agente">Agente</a></span></nav>
 
-<main class="hero">
+<main class="hero" id="calcular">
  <div>
   <h1>¿Cuánto comer hoy? Según tu cuerpo, actividad física y preferencia dietética.</h1>
   <p class="lead">Un modelo de machine learning, entrenado con 1.698 perfiles, estima tus calorías y macronutrientes y te sugiere un menú.</p>
+  <p class="datos"><span>1.698 perfiles de entrenamiento</span><span>6 algoritmos comparados</span><span>Agente con IA</span></p>
   <form id="f">
    <label>Edad<input name="edad" type="number" min="18" max="79" value="30" required></label>
    <label>Peso (kg)<input name="peso" type="number" min="48" max="119" value="70" required></label>
@@ -114,6 +131,21 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:.88rem;border-top:1px soli
   <div><h3>Cena</h3><p id="m3"></p></div><div><h3>Snack</h3><p id="m4"></p></div></div>
 </section>
 
+<section id="como">
+ <h2>De tus datos a tu plan</h2>
+ <ol class="pasos">
+  <li><h3>Cuéntanos de ti</h3><p>Edad, peso, altura, actividad y preferencia dietética.</p></li>
+  <li><h3>El modelo estima</h3><p>Un modelo de machine learning calcula tus calorías y macronutrientes.</p></li>
+  <li><h3>Mira tu plato</h3><p>Verás tus metas y un menú de ejemplo en español.</p></li>
+  <li><h3>Pregunta al agente</h3><p>Resuelve dudas o arma un menú semanal con IA generativa.</p></li>
+ </ol>
+</section>
+
+<div class="banda">
+ <div><h2>Un agente para acompañar tu plan</h2><p>Pregunta por tu estimación, pide un menú semanal o aprende qué hace cada macronutriente.</p></div>
+ <a href="#agente">Hablar con el agente</a>
+</div>
+
 <section id="agente">
  <h2>Pregúntale a NutriBot</h2>
  <div class="chat">
@@ -130,7 +162,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:.88rem;border-top:1px soli
  </div>
 </section>
 
-<section>
+<section id="confiable">
  <h2>Qué tan confiable es</h2>
  <p class="limites">Es una estimación orientativa. En las pruebas, la meta calórica se desvió en promedio 341 kcal, y el modelo explica cerca de la mitad de la variación (R² de 0,50). Se entrenó con datos sintéticos de adultos de 18 a 79 años. No reemplaza a un nutricionista ni a un médico.</p>
 </section>
