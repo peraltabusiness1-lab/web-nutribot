@@ -140,6 +140,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:.88rem;border-top:1px soli
 <script>
 const API = "https://api-nutribot.onrender.com";   // URL de la API en Render
 const $ = id => document.getElementById(id);
+fetch(API + "/").catch(() => {});   // despierta la API mientras la persona llena el formulario
 const g = v => Math.round(v);
 
 function contar(el, hasta) {
