@@ -76,6 +76,7 @@ nav span{display:flex;gap:20px;flex-wrap:wrap}
 .banda a:focus-visible{outline:3px solid var(--btn);outline-offset:3px}
 @media (max-width:820px){.pasos{grid-template-columns:1fr 1fr}.pasos::before{display:none}}
 @media (max-width:520px){.pasos{grid-template-columns:1fr}}
+.note a,.limites a,footer a{color:var(--leaf);font-weight:600}
 footer{padding:26px 0 40px;color:var(--mut);font-size:.88rem;border-top:1px solid var(--line)}
 @media (max-width:820px){.hero{grid-template-columns:1fr}.plate{position:static}form{grid-template-columns:1fr 1fr}.w2{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.plato.ok{animation:none}}
@@ -111,6 +112,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:.88rem;border-top:1px soli
     <label><input type="checkbox" name="c" value="Acne"><span>Acné</span></label></div></fieldset>
    <button id="btn">Calcular mi plato</button>
    <p class="note" id="msg" role="status" aria-live="polite"></p>
+   <p class="note">NutriBot no almacena tus datos y las condiciones de salud son opcionales. Más información en el <a href="privacidad.html">aviso de privacidad</a>.</p>
   </form>
  </div>
 
@@ -158,7 +160,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:.88rem;border-top:1px soli
   </div>
   <div id="log" role="log" aria-live="polite"><p class="b">Hola, soy NutriBot. Puedo estimar tus metas diarias, sugerirte un menú o explicarte conceptos básicos de nutrición. Elige una pregunta o escribe la tuya.</p></div>
   <form id="cform"><input id="cin" maxlength="500" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta" autocomplete="off"><button>Enviar</button></form>
-  <p class="limites" style="font-size:.85rem;margin-top:10px">Respuestas orientativas generadas por IA: no reemplazan a un nutricionista ni a un médico. No escribas datos personales como tu nombre o documento.</p>
+  <p class="limites" style="font-size:.85rem;margin-top:10px">Respuestas orientativas generadas por IA: no reemplazan a un nutricionista ni a un médico. No escribas datos personales como tu nombre o documento. <a href="privacidad.html">Aviso de privacidad</a>.</p>
  </div>
 </section>
 
@@ -166,7 +168,7 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:.88rem;border-top:1px soli
  <h2>Qué tan confiable es</h2>
  <p class="limites">Es una estimación orientativa. En las pruebas, la meta calórica se desvió en promedio 341 kcal, y el modelo explica cerca de la mitad de la variación (R² de 0,50). Se entrenó con datos sintéticos de adultos de 18 a 79 años. No reemplaza a un nutricionista ni a un médico.</p>
 </section>
-<footer>NutriBot · Proyecto final de Machine Learning e IA generativa</footer>
+<footer>NutriBot · Proyecto final de Machine Learning e IA generativa · <a href="privacidad.html">Aviso de privacidad</a></footer>
 </div>
 
 <script>
